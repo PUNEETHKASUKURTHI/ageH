@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pearl-tasks
+data:
+  sample_htb.yaml: |
+    scope:
+      platform: HTB
+      challenge: "HTB Sample Web"
+      targets:
+        - "http://example.htb"
+      rules: "No brute-force; low-noise scans only; follow platform ToS."
+      time_budget: 120
+      concurrency: 2
+      wordlists_permitted: true
+      external_services_allowed: false
+    env: {}

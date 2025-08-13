@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  pearl:
+    build: .
+    image: pearl-agent:latest
+    container_name: pearl-agent
+    network_mode: "bridge"
+    volumes:
+      - ./workspace:/app/workspace
+      - ./reports:/app/reports
+      - ./.env:/app/.env:ro
+      - ./tasks:/app/tasks:ro
+    # Add necessary capabilities if you plan to capture PCAPs
+    # cap_add:
+    #   - NET_ADMIN
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["run", "--task", "tasks/sample_htb.yaml"]

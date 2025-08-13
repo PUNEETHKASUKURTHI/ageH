@@ -1,0 +1,19 @@
+[Unit]
+Description=PEARL Agent (Authorized CTF/Red-Team Automation)
+After=network.target
+
+[Service]
+User=pearl
+WorkingDirectory=/opt/pearl
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/pearl/.venv/bin/python -m pearl_agent.main run --task tasks/sample_htb.yaml
+Restart=on-failure
+RestartSec=5
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
